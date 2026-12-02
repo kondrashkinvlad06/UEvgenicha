@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup>
+<ItemGroup><PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/><PackageReference Include="MSTest.TestFramework" Version="3.10.4"/><PackageReference Include="MSTest.TestAdapter" Version="3.10.4"/></ItemGroup>
+<ItemGroup><Compile Include="../UEvgenicha.Mobile/Models/Product.cs" Link="Shop/Product.cs"/><Compile Include="../UEvgenicha.Mobile/Models/CartItem.cs" Link="Shop/CartItem.cs"/><Compile Include="../UEvgenicha.Mobile/Services/CartService.cs" Link="Shop/CartService.cs"/><Compile Include="../UEvgenicha.Practice/Algorithms.cs" Link="Algorithms.cs"/></ItemGroup>
+<ItemGroup><Compile Include="../UEvgenicha.Api/Models/RegisterRequest.cs" Link="RegisterRequest.cs"/><Compile Include="../UEvgenicha.Api/Models/ProductWriteRequest.cs" Link="ProductWriteRequest.cs"/></ItemGroup></Project>
