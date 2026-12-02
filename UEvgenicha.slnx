@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UEvgenicha.Api/UEvgenicha.Api.csproj" />
+  <Project Path="UEvgenicha.Mobile/UEvgenicha.Mobile.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

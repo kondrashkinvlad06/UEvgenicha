@@ -1,0 +1,8 @@
+@UEvgenicha.Api_HostAddress = https://localhost:7130
+
+GET {{UEvgenicha.Api_HostAddress}}/api/products
+Accept: application/json
+
+###
+GET {{UEvgenicha.Api_HostAddress}}/api/categories
+Accept: application/json

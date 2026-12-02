@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="UEvgenicha.Mobile.MainPage"
+    BackgroundColor="#F5F7F4"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="16"
+          RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="8">
+
+
+            <Label Text="У Евгенича" FontSize="30" FontAttributes="Bold" TextColor="#28563F"/>
+
+
+            <Label Text="Всё необходимое для вашего дома"
+                   FontSize="13"
+                   TextColor="#747474"/>
+
+            <SearchBar x:Name="ProductSearch"
+                       Placeholder="Поиск товаров"
+                       TextChanged="OnSearchChanged"
+                       BackgroundColor="White"
+                       TextColor="#222222"
+                       PlaceholderColor="#888888"/>
+
+            <Label Text="Категории товаров"
+       FontSize="14"
+       FontAttributes="Bold"
+       TextColor="#28563F"/>
+
+            <Border BackgroundColor="White"
+        Stroke="#E0E5DF"
+        StrokeShape="RoundRectangle 10"
+        Padding="8,0">
+
+                <Picker x:Name="CategoryPicker"
+            Title="Выберите категорию"
+            ItemDisplayBinding="{Binding Name}"
+            SelectedIndexChanged="OnCategoryChanged"
+            TextColor="#28563F"
+            TitleColor="#747474"
+            FontSize="14"/>
+
+            </Border>
+
+
+            <Border BackgroundColor="#28563F"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="12">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Всё для дома"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <Label Text="Уют начинается с мелочей"
+                           FontSize="14"
+                           TextColor="#E1EDE5"/>
+
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto">
+
+            <Label Text="Каталог товаров"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#222222"
+                   VerticalOptions="Center"/>
+
+            <Label x:Name="CountLabel"
+                   Grid.Column="1"
+                   FontSize="12"
+                   TextColor="#747474"
+                   VerticalOptions="Center"/>
+
+        </Grid>
+
+        <CollectionView x:Name="ProductsView"
+                        Grid.Row="2"
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical"
+                                 Span="2"
+                                 HorizontalItemSpacing="10"
+                                 VerticalItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Товары не найдены"
+                       TextColor="#747474"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E0E5DF"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="12">
+
+                        <VerticalStackLayout Spacing="8">
+
+
+                            <Border HeightRequest="96"
+        BackgroundColor="#F4F5F2"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 10">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer CommandParameter="{Binding .}" Tapped="OnProductTapped"/>
+                                </Border.GestureRecognizers>
+                                <Image Source="{Binding FullImageUrl}"
+           Aspect="AspectFit"
+           Margin="5"/>
+
+                            </Border>
+
+
+                            <Label Text="{Binding Name}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#222222"
+                                   MaxLines="2"
+                                   HeightRequest="40"/>
+
+                            <Label Text="{Binding Description}"
+                                   FontSize="12"
+                                   TextColor="#777777"
+                                   MaxLines="2"
+                                   HeightRequest="30"/>
+
+                            <Label Text="{Binding StockText}"
+                                   FontSize="11"
+                                   TextColor="#38845B"/>
+
+                            <Label Text="{Binding PriceText}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#28563F"/>
+
+                            <Button Text="В корзину"
+        BackgroundColor="#28563F"
+        TextColor="White"
+        FontSize="12"
+        CornerRadius="10"
+        HeightRequest="40"
+        CommandParameter="{Binding .}"
+        Clicked="OnAddToCartClicked"/>
+
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*" ColumnSpacing="4">
+            <Button Text="Каталог" FontSize="11" Padding="2" BackgroundColor="#28563F" TextColor="White" CornerRadius="8" Clicked="OnRefreshClicked"/>
+            <Button x:Name="CartButton" Grid.Column="1" Text="Корзина (0)" FontSize="11" Padding="2" BackgroundColor="#E5EDE5" TextColor="#28563F" CornerRadius="8" Clicked="OnCartClicked"/>
+            <Button Grid.Column="2" Text="Заказы" FontSize="11" Padding="2" BackgroundColor="#E5EDE5" TextColor="#28563F" CornerRadius="8" Clicked="OnOrdersClicked"/>
+            <Button Grid.Column="3" Text="Профиль" FontSize="11" Padding="2" BackgroundColor="#E5EDE5" TextColor="#28563F" CornerRadius="8" Clicked="OnAccountClicked"/>
+        </Grid>
+
+        <ActivityIndicator x:Name="LoadingIndicator"
+                           Grid.Row="2"
+                           IsVisible="False"
+                           IsRunning="False"
+                           Color="#28563F"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+    </Grid>
+</ContentPage>

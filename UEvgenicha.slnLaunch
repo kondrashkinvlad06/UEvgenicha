@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "UEvgenicha",
+    "Projects": [
+      {
+        "Path": "UEvgenicha.Api\\UEvgenicha.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "UEvgenicha.Mobile\\UEvgenicha.Mobile.csproj",
+        "Action": "Start",
+        "DebugTarget": "Pixel 7 - API 36.0 (Android 16.0\u00A0— API 36)"
+      }
+    ]
+  }
+]

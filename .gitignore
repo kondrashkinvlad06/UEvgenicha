@@ -1,0 +1,13 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pfx
+*.key
+secrets.json
+*.slnLaunch.user
+*.p12
+*.pem
+.env
+.env.*

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="UEvgenicha.Mobile.Pages.CartPage"
+    Title="Корзина"
+    BackgroundColor="#F5F7F4"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="16"
+          RowSpacing="15">
+
+        <Grid ColumnDefinitions="Auto,*">
+
+            <Button Text="‹ Назад"
+                    BackgroundColor="#28563F"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnBackClicked"/>
+
+            <Label Grid.Column="1"
+                   Text="Корзина"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#28563F"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+        </Grid>
+
+        <CollectionView x:Name="CartView"
+                        Grid.Row="1"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    Spacing="10">
+
+                    <Label Text="Корзина пуста"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#28563F"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Добавьте товары из каталога"
+                           TextColor="#777777"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E0E5DF"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="12">
+
+                        <Grid ColumnDefinitions="85,*"
+                              ColumnSpacing="12">
+
+                            <Image Source="{Binding Product.FullImageUrl}"
+                                   HeightRequest="85"
+                                   Aspect="AspectFit"/>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="8">
+
+                                <Label Text="{Binding Product.Name}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#222222"/>
+
+                                <Label Text="{Binding Product.PriceText}"
+                                       FontSize="13"
+                                       TextColor="#777777"/>
+
+                                <Label Text="{Binding TotalPriceText}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#28563F"/>
+
+                                <HorizontalStackLayout Spacing="8">
+
+                                    <Button Text="−"
+                                            WidthRequest="42"
+                                            BackgroundColor="#E7EDE7"
+                                            TextColor="#28563F"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnMinusClicked"/>
+
+                                    <Label Text="{Binding Quantity}"
+                                           FontSize="18"
+                                           TextColor="#222222"
+                                           VerticalOptions="Center"/>
+
+                                    <Button Text="+"
+                                            WidthRequest="42"
+                                            BackgroundColor="#28563F"
+                                            TextColor="White"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnPlusClicked"/>
+
+                                    <Button Text="×"
+                                            WidthRequest="42"
+                                            BackgroundColor="#F5E7E7"
+                                            TextColor="#A63D3D"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnRemoveClicked"/>
+
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                Stroke="#E0E5DF"
+                StrokeShape="RoundRectangle 14"
+                Padding="16">
+
+            <VerticalStackLayout Spacing="12">
+
+                <Label x:Name="QuantityLabel"
+                       FontSize="14"
+                       TextColor="#777777"/>
+
+                <Label x:Name="TotalLabel"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="#28563F"/>
+
+                <Button x:Name="CheckoutButton"
+                        Text="Оформить заказ"
+                        BackgroundColor="#28563F"
+                        TextColor="White"
+                        CornerRadius="10"
+                        Clicked="OnCheckoutClicked"/>
+
+                <Button Text="Очистить корзину"
+                        BackgroundColor="#EDF2EC"
+                        TextColor="#28563F"
+                        CornerRadius="10"
+                        Clicked="OnClearClicked"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+    </Grid>
+</ContentPage>
